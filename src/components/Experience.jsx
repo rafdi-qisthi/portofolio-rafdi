@@ -302,8 +302,8 @@ const Experience = () => {
                       )}
                     </div>
                     <div className="px-3 py-2.5 border-t border-white/10">
-                      <p className="hidden sm:block text-[10px] uppercase tracking-widest text-emerald-400 font-bold truncate">{w.client}</p>
-                      <p className="text-xs sm:text-sm text-white font-semibold leading-snug truncate">{w.title}</p>
+                      <p className="text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-emerald-400 font-bold leading-tight sm:truncate mb-0.5">{w.client}</p>
+                      <p className="text-xs sm:text-sm text-white font-semibold leading-snug line-clamp-2 sm:line-clamp-1">{w.title}</p>
                     </div>
                   </button>
                 ))}
