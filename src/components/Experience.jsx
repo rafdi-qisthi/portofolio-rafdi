@@ -84,7 +84,7 @@ const sources = ['Universitas Kahuripan Kediri', 'Reyu Global Media'];
 const designWorks = [
     // ---------- UNIVERSITAS KAHURIPAN KEDIRI — 9 desain feed IG ----------
   { type: 'feed', title: 'Twibbon 17 Agustus 2026', client: 'Universitas Kahuripan Kediri', source: 'Universitas Kahuripan Kediri', image: '/desain/Twibbon 17 Agust.png', link: '' },
-  { type: 'feed', title: 'Sosialisasi P2MW', client: 'Universitas Kahuripan Kediri', source: 'Universitas Kahuripan Kediri', image: '/desain/Sosialisasi P2MW.png', link: '' },
+  { type: 'feed', title: 'Sosialisasi PKM', client: 'Universitas Kahuripan Kediri', source: 'Universitas Kahuripan Kediri', image: '/desain/Sosialisasi PKM.png', link: '' },
   { type: 'feed', title: 'Ucapan Selamat P2MW Kelompok 1', client: 'Universitas Kahuripan Kediri', source: 'Universitas Kahuripan Kediri', image: '/desain/Ucapan P2MW 1.png', link: '' },
   { type: 'feed', title: 'Ucapan Selamat P2MW Kelompok 2', client: 'Universitas Kahuripan Kediri', source: 'Universitas Kahuripan Kediri', image: '/desain/Ucapan P2MW 2.png', link: '' },
   { type: 'feed', title: 'Twibbon PKKMB 2026', client: 'Universitas Kahuripan Kediri', source: 'Universitas Kahuripan Kediri', image: '/desain/Twibbon PKKMB.png', link: '' },
