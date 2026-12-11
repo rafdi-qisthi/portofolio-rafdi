@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 // ============================================================
 // DATA PENGALAMAN — ubah teks di sini sesuai kebutuhan
@@ -113,6 +114,29 @@ const Experience = () => {
   const shown = filter === 'Semua' ? designWorks : designWorks.filter((w) => w.source === filter);
   const feeds = shown.filter((w) => w.type !== 'banner');
   const banners = shown.filter((w) => w.type === 'banner');
+
+  // Daftar karya yang bisa dibuka di preview (untuk tombol sebelumnya / berikutnya)
+  const viewable = [...feeds, ...banners].filter(hasImage);
+  const currentIndex = preview ? viewable.indexOf(preview) : -1;
+  const showPrev = () => currentIndex > 0 && setPreview(viewable[currentIndex - 1]);
+  const showNext = () => currentIndex < viewable.length - 1 && setPreview(viewable[currentIndex + 1]);
+
+  // Saat preview terbuka: kunci scroll halaman + dukungan keyboard (Esc, panah kiri/kanan)
+  useEffect(() => {
+    if (!preview) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPreview(null);
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  });
 
   return (
     <section id="experience" className="relative z-10 w-full py-24 px-6 md:px-12 border-t border-emerald-500/20 bg-transparent scroll-mt-20">
@@ -251,58 +275,71 @@ const Experience = () => {
             </div>
           </div>
 
-          {/* Grid ala Instagram */}
+          {/* Grid feed — gaya kartu, sama seperti banner */}
           {feeds.length > 0 && (
-          <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden border border-white/10 bg-[#0a0518]/70">
-            <div className="grid grid-cols-3 gap-[3px]">
-              {feeds.map((w, i) => (
-                <button
-                  key={`${w.source}-${i}-${w.image}`}
-                  type="button"
-                  onClick={() => hasImage(w) && setPreview(w)}
-                  className={`group relative aspect-[3/4] overflow-hidden bg-[#0a0518] text-left ${hasImage(w) ? 'cursor-zoom-in' : 'cursor-default'}`}
-                >
-                  {hasImage(w) ? (
-                    <img src={w.image} alt={w.title} loading="lazy" onError={() => markBroken(w)} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-                  ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-500/10 via-transparent to-teal-500/5">
-                      <span className="text-3xl opacity-60">🖼️</span>
-                      <span className="text-[10px] text-slate-500 font-mono text-center px-2">{w.title}</span>
+            <div className="max-w-4xl mx-auto">
+              <p className="text-xs text-slate-400 uppercase tracking-widest font-mono mb-3">Feed Instagram</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                {feeds.map((w, i) => (
+                  <button
+                    key={`${w.source}-${i}-${w.image}`}
+                    type="button"
+                    onClick={() => hasImage(w) && setPreview(w)}
+                    className={`group w-full rounded-xl overflow-hidden border border-white/10 hover:border-emerald-500/50 bg-[#0a0518] text-left transition duration-300 hover:shadow-[0_0_25px_rgba(16,185,129,0.2)] ${hasImage(w) ? 'cursor-zoom-in' : 'cursor-default'}`}
+                  >
+                    {/* Kotak feed berukuran sama (4:5, ukuran feed Instagram).
+                        Gambar tampil utuh, sisa ruang diisi versi buram dari gambar yang sama */}
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#070314]">
+                      {hasImage(w) ? (
+                        <>
+                          <img src={w.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-60" />
+                          <img src={w.image} alt={w.title} loading="lazy" onError={() => markBroken(w)} className="absolute inset-0 w-full h-full object-contain group-hover:scale-[1.03] transition duration-700" />
+                        </>
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-emerald-500/10 via-transparent to-teal-500/5">
+                          <span className="text-3xl opacity-60">🖼️</span>
+                        </div>
+                      )}
                     </div>
-                  )}
-                  <div className="absolute inset-0 bg-[#070314]/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-3">
-                    <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-emerald-400 font-bold">{w.client}</p>
-                    <p className="text-xs md:text-sm text-white font-semibold leading-snug">{w.title}</p>
-                  </div>
-                </button>
-              ))}
+                    <div className="px-3 py-2.5 border-t border-white/10">
+                      <p className="hidden sm:block text-[10px] uppercase tracking-widest text-emerald-400 font-bold truncate">{w.client}</p>
+                      <p className="text-xs sm:text-sm text-white font-semibold leading-snug truncate">{w.title}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
           )}
 
           {/* Banner */}
           {banners.length > 0 && (
-            <div className="max-w-4xl mx-auto mt-8">
+            <div className="max-w-4xl mx-auto mt-10">
               <p className="text-xs text-slate-400 uppercase tracking-widest font-mono mb-3">Banner</p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {banners.map((w, i) => (
                   <button
                     key={`${w.source}-${i}-${w.image}`}
                     type="button"
                     onClick={() => hasImage(w) && setPreview(w)}
-                    className={`group relative w-full rounded-xl overflow-hidden border border-white/10 hover:border-emerald-500/50 bg-[#0a0518]/70 text-left transition duration-300 ${hasImage(w) ? 'cursor-zoom-in' : 'cursor-default'}`}
+                    className={`group w-full rounded-xl overflow-hidden border border-white/10 hover:border-emerald-500/50 bg-[#0a0518] text-left transition duration-300 hover:shadow-[0_0_25px_rgba(16,185,129,0.2)] ${hasImage(w) ? 'cursor-zoom-in' : 'cursor-default'}`}
                   >
-                    {hasImage(w) ? (
-                      <img src={w.image} alt={w.title} loading="lazy" onError={() => markBroken(w)} className="w-full h-auto block group-hover:scale-[1.03] transition duration-700" />
-                    ) : (
-                      <div className="aspect-[16/9] flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-500/10 via-transparent to-teal-500/5">
-                        <span className="text-3xl opacity-60">🖼️</span>
-                        <span className="text-[10px] text-slate-500 font-mono text-center px-2">{w.title}</span>
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-[#070314]/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-3">
-                      <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-emerald-400 font-bold">{w.client}</p>
-                      <p className="text-xs md:text-sm text-white font-semibold leading-snug">{w.title}</p>
+                    {/* Kotak banner berukuran sama (16:7). Gambar tampil utuh (tidak terpotong),
+                        sisa ruang diisi versi buram dari gambar yang sama */}
+                    <div className="relative aspect-[16/7] overflow-hidden bg-[#070314]">
+                      {hasImage(w) ? (
+                        <>
+                          <img src={w.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-60" />
+                          <img src={w.image} alt={w.title} loading="lazy" onError={() => markBroken(w)} className="absolute inset-0 w-full h-full object-contain group-hover:scale-[1.03] transition duration-700" />
+                        </>
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-emerald-500/10 via-transparent to-teal-500/5">
+                          <span className="text-3xl opacity-60">🖼️</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="px-3 py-2.5 border-t border-white/10">
+                      <p className="text-[10px] uppercase tracking-widest text-emerald-400 font-bold truncate">{w.client}</p>
+                      <p className="text-sm text-white font-semibold leading-snug truncate">{w.title}</p>
                     </div>
                   </button>
                 ))}
@@ -311,33 +348,77 @@ const Experience = () => {
           )}
         </div>
 
-        {/* PREVIEW BESAR */}
-        {preview && (
+        {/* PREVIEW BESAR — dirender langsung ke <body> agar tidak tertutup navbar */}
+        {preview && createPortal(
           <div
-            className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[9999] bg-[#05020f]/95 backdrop-blur-md flex flex-col"
             onClick={() => setPreview(null)}
+            role="dialog"
+            aria-modal="true"
           >
-            <div className={`relative w-full ${preview.type === 'banner' ? 'max-w-4xl' : 'max-w-md'}`} onClick={(e) => e.stopPropagation()}>
-              <button
-                onClick={() => setPreview(null)}
-                className="absolute -top-10 right-0 text-slate-300 hover:text-emerald-400 text-sm font-bold"
-              >
-                Tutup ✕
-              </button>
-              <img src={preview.image} alt={preview.title} className="w-full max-h-[80vh] object-contain rounded-xl border border-emerald-500/30 shadow-[0_0_40px_rgba(16,185,129,0.25)]" />
-              <div className="mt-3 flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">{preview.client} · {preview.source}</p>
-                  <p className="text-white font-semibold">{preview.title}</p>
-                </div>
+            {/* Bar atas */}
+            <div
+              className="flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-b border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="min-w-0">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-widest text-emerald-400 font-bold truncate">
+                  {preview.client === preview.source ? preview.client : `${preview.client} · ${preview.source}`}
+                </p>
+                <p className="text-white font-semibold text-sm sm:text-base leading-snug truncate">{preview.title}</p>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="hidden sm:inline text-xs font-mono text-slate-400">
+                  {currentIndex + 1} / {viewable.length}
+                </span>
                 {preview.link && (
-                  <a href={preview.link} target="_blank" rel="noopener noreferrer" className="text-xs text-emerald-300 border border-emerald-500/40 rounded-full px-3 py-1 hover:bg-emerald-500/10 shrink-0">
+                  <a href={preview.link} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-block text-xs text-emerald-300 border border-emerald-500/40 rounded-full px-3 py-1.5 hover:bg-emerald-500/10">
                     Lihat di Instagram
                   </a>
                 )}
+                <button
+                  type="button"
+                  onClick={() => setPreview(null)}
+                  aria-label="Tutup preview"
+                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-emerald-500/30 border border-white/20 text-white text-lg font-bold flex items-center justify-center transition"
+                >
+                  ✕
+                </button>
               </div>
             </div>
-          </div>
+
+            {/* Gambar + navigasi */}
+            <div className="relative flex-1 min-h-0 flex items-center justify-center px-14 sm:px-24 py-6">
+              <img
+                src={preview.image}
+                alt={preview.title}
+                onClick={(e) => e.stopPropagation()}
+                className="h-full w-auto max-w-full object-contain"
+              />
+
+              {currentIndex > 0 && (
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); showPrev(); }}
+                  aria-label="Sebelumnya"
+                  className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-emerald-500/30 border border-white/20 text-white text-xl flex items-center justify-center transition"
+                >
+                  ‹
+                </button>
+              )}
+              {currentIndex < viewable.length - 1 && (
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); showNext(); }}
+                  aria-label="Berikutnya"
+                  className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-emerald-500/30 border border-white/20 text-white text-xl flex items-center justify-center transition"
+                >
+                  ›
+                </button>
+              )}
+            </div>
+          </div>,
+          document.body
         )}
 
       </div>
