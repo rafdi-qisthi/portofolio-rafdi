@@ -17,13 +17,13 @@ const About = () => {
           
           <div className="space-y-6 text-slate-200 text-lg leading-relaxed font-light">
             <p>
-              Saya <strong className="text-white">Rafdi</strong>, seorang <strong className="text-emerald-100">Fullstack Developer</strong> dengan ketertarikan mendalam pada <strong className="text-emerald-100">Machine Learning</strong>. Sebagai lulusan Teknik Informatika, saya berdedikasi untuk menciptakan solusi teknologi inovatif yang menjembatani kompleksitas sistem dengan kemudahan pengguna.
+              Saya <strong className="text-white">Rafdi</strong>, lulusan Teknik Informatika yang bekerja di persimpangan <strong className="text-emerald-100">pengembangan web</strong>, <strong className="text-emerald-100">desain grafis</strong>, dan <strong className="text-emerald-100">kecerdasan buatan</strong>. Saya terbiasa menerjemahkan kebutuhan teknis maupun kebutuhan komunikasi visual menjadi produk yang jelas dan mudah dipakai.
             </p>
             <p>
-              Portofolio saya mencakup pengembangan arsitektur web modern menggunakan <strong className="text-white">React</strong> dan <strong className="text-white">Laravel</strong>, serta implementasi <strong className="text-white">Computer Vision (CNN)</strong>. Salah satu pencapaian riset saya adalah membangun sistem berbasis web untuk klasifikasi tingkat kematangan dan estimasi masa simpan tomat, dengan studi kasus di Pasar Tradisional Krian, Sidoarjo, guna membantu otomatisasi penyortiran dan menjaga kualitas produk.
+              Bekal pengalaman saya meliputi pembuatan aplikasi web dengan <strong className="text-white">React</strong> dan <strong className="text-white">Laravel</strong>, perancangan konten visual promosi di <strong className="text-white">Canva</strong>, dukungan teknis operasional IT, hingga penerapan <strong className="text-white">Computer Vision (CNN)</strong>. Melalui riset skripsi berbasis web untuk klasifikasi kematangan dan estimasi masa simpan tomat di <strong className="text-white">Pasar Tradisional Krian, Sidoarjo</strong>, saya menguji bagaimana teknologi dapat membantu proses penyortiran dan menjaga kualitas komoditas di lapangan.
             </p>
             <p>
-              Saya percaya bahwa perangkat lunak yang unggul tidak hanya sekadar berfungsi, tetapi harus didukung oleh struktur kode yang bersih (<em className="text-slate-400">clean code</em>), terukur (<em className="text-slate-400">scalable</em>), dan memberikan dampak efisiensi yang nyata di lapangan.
+              Bagi saya, karya yang bernilai bukan sekadar rapi di atas kertas atau layar, melainkan <em className="text-slate-400">adaptif</em>, <em className="text-slate-400">mudah dipelihara</em>, dan benar-benar membantu pekerjaan sehari-hari.
             </p>
           </div>
 

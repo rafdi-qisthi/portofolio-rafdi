@@ -41,6 +41,7 @@ const Navbar = () => {
           <div className="flex gap-6 text-sm font-medium text-slate-300 mr-4">
             <a href="#" className="hover:text-emerald-400 transition duration-300">Beranda</a>
             <a href="#about" className="hover:text-emerald-400 transition duration-300">Tentang</a>
+            <a href="#experience" className="hover:text-emerald-400 transition duration-300">Pengalaman</a>
             <a href="#projects" className="hover:text-emerald-400 transition duration-300">Proyek</a>
             <a href="#skills" className="hover:text-emerald-400 transition duration-300">Keahlian</a>
             <a href="#certifications" className="hover:text-emerald-400 transition duration-300">Sertifikasi</a>
@@ -65,6 +66,7 @@ const Navbar = () => {
         <div className="md:hidden mt-4 flex flex-col gap-4 text-slate-300 text-sm font-medium bg-[#0a0518] p-5 rounded-xl border border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
           <a onClick={() => setIsOpen(false)} href="#" className="hover:text-emerald-400">Beranda</a>
           <a onClick={() => setIsOpen(false)} href="#about" className="hover:text-emerald-400">Tentang</a>
+          <a onClick={() => setIsOpen(false)} href="#experience" className="hover:text-emerald-400">Pengalaman</a>
           <a onClick={() => setIsOpen(false)} href="#projects" className="hover:text-emerald-400">Proyek</a>
           <a onClick={() => setIsOpen(false)} href="#skills" className="hover:text-emerald-400">Keahlian</a>
           <a onClick={() => setIsOpen(false)} href="#certifications" className="hover:text-emerald-400">Sertifikasi</a>

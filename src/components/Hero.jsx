@@ -9,12 +9,12 @@ const Hero = () => {
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
                 <span className="whitespace-nowrap">Halo, Saya Rafdi,</span> <br/>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-emerald-500 to-teal-600 drop-shadow-lg">
-                  Fullstack Developer.
+                  Web Builder, Designer & AI Enthusiast.
                 </span>
               </h1>
               
               <p className="text-base md:text-lg text-slate-300 leading-relaxed mb-8 max-w-lg border-l-4 border-emerald-500 pl-5 font-light">
-                Lulusan Teknik Informatika yang berdedikasi dalam membangun aplikasi web <span className="text-emerald-100 font-semibold">end-to-end</span>. Memadukan keahlian pengembangan antarmuka visual, arsitektur backend yang solid, serta implementasi <span className="text-emerald-100 font-semibold">machine learning</span> untuk menghadirkan solusi teknologi yang berdampak nyata.
+                Lulusan Teknik Informatika yang memadukan pengembangan aplikasi web, desain grafis promosi, dukungan operasional IT, serta machine learning untuk mengubah ide dan kebutuhan lapangan menjadi solusi yang fungsional.
               </p>
 
               <div className="flex flex-wrap gap-4">
@@ -44,12 +44,12 @@ const Hero = () => {
                   </div>
                   
                   <div className="p-6 font-mono text-[12px] md:text-sm leading-8 text-slate-200 font-medium overflow-x-auto">
-                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">1</span><span><span className="text-teal-400">class</span> <span className="text-white font-bold">RafdiDev</span>:</span></div>
-                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">2</span><span className="pl-4">role = <span className="text-emerald-400">"Fullstack Developer & AI/ML Enthusiast"</span></span></div>
-                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">3</span><span className="pl-4">research = <span className="text-emerald-400">"Tomato Maturity Classification (CNN)"</span></span></div>
-                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">4</span><span className="pl-4">stack = [<span className="text-emerald-400">"Laravel"</span>, <span className="text-emerald-400">"React"</span>, <span className="text-emerald-400">"Flask"</span>, <span className="text-emerald-400">"Python"</span>]</span></div>
+                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">1</span><span><span className="text-teal-400">class</span> <span className="text-white font-bold">RafdiProfile</span>:</span></div>
+                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">2</span><span className="pl-4">roles = [<span className="text-emerald-400">"Web Developer"</span>, <span className="text-emerald-400">"Graphic Designer"</span>, <span className="text-emerald-400">"IT Support"</span>]</span></div>
+                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">3</span><span className="pl-4">research = <span className="text-emerald-400">"Tomato Maturity & Shelf-Life (CNN)"</span></span></div>
+                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">4</span><span className="pl-4">tools = [<span className="text-emerald-400">"Laravel"</span>, <span className="text-emerald-400">"React"</span>, <span className="text-emerald-400">"Python"</span>, <span className="text-emerald-400">"Canva"</span>]</span></div>
                       <div className="flex"><span className="text-slate-600 w-8 shrink-0">5</span></div>
-                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">6</span><span className="pl-4"><span className="text-teal-400">def</span> <span className="text-emerald-300">build_impact</span>(self):</span></div>
+                      <div className="flex"><span className="text-slate-600 w-8 shrink-0">6</span><span className="pl-4"><span className="text-teal-400">def</span> <span className="text-emerald-300">create_practical_impact</span>(self):</span></div>
                       <div className="flex"><span className="text-slate-600 w-8 shrink-0">7</span><span className="pl-8"><span className="text-teal-400">return</span> <span className="text-white font-bold">True</span></span></div>
                   </div>
               </div>

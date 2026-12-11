@@ -15,7 +15,7 @@ const Skills = () => {
             </h2>
           </div>
           <p className="text-slate-300 max-w-sm text-right md:text-left font-light">
-            Eksplorasi ekosistem teknologi dan sertifikasi profesional yang membentuk fondasi keahlian pengembangan saya.
+            Kombinasi perangkat pengembangan web, analisis dan pemodelan AI, serta visualisasi desain yang saling melengkapi.
           </p>
         </div>
 

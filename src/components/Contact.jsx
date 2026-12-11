@@ -1,5 +1,21 @@
 import React from 'react';
 
+// ============================================================
+// TEMPLATE PESAN — ubah teks di sini
+// ============================================================
+const EMAIL = 'rafdizulqisthi07@gmail.com';
+const WA_NUMBER = '6281235905493';
+
+const emailSubject = 'Peluang Karier untuk Rafdi Zul Qisthi';
+const emailBody = `Hallo Rafdi,
+
+`;
+
+const waMessage = `Hallo Rafdi, `;
+
+const emailLink = `mailto:${EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+const waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
 const Contact = () => {
   return (
     <section
@@ -20,14 +36,14 @@ const Contact = () => {
         </h2>
 
         <p className="text-slate-300 text-lg mb-12 max-w-2xl mx-auto font-light leading-relaxed">
-          Saya saat ini sangat terbuka untuk peluang karier purna waktu (Full-time). Jika perusahaan Anda sedang mencari pengembang yang menguasai web arsitektur modern dan AI, mari terhubung dan berdiskusi.
+          Saat ini saya terbuka untuk peluang karier purnawaktu (full-time). Jika perusahaan Anda membutuhkan talenta di bidang pengembangan web, desain grafis, maupun AI, mari terhubung dan berdiskusi.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
 
           {/* EMAIL */}
           <a
-            href="mailto:rafdizulqisthi07@gmail.com?subject=Peluang%20Karier%20/%20Lowongan%20Pekerjaan&body=Halo%20Rafdi,%0A%0ASaya%20mendapatkan%20kontak%20Anda%20dari%20website%20portofolio.%20Saya%20tertarik%20untuk%20berdiskusi%20lebih%20lanjut%20mengenai%20peluang%20karier%20di%20perusahaan%20kami.%0A%0ATerima%20kasih."
+            href={emailLink}
             className="group flex items-center gap-4 px-8 py-4 bg-[#0a0518]/80 backdrop-blur-sm border border-white/10 rounded-full hover:border-emerald-500 hover:bg-emerald-500/10 transition duration-500 w-full sm:w-auto justify-center shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]"
           >
             <span className="text-2xl text-emerald-400 group-hover:scale-110 group-hover:text-emerald-300 group-hover:-translate-y-1 transition duration-500 drop-shadow-md">
@@ -38,14 +54,14 @@ const Contact = () => {
                 Kirim Email
               </p>
               <p className="text-slate-200 font-bold group-hover:text-white transition">
-                rafdizulqisthi07@gmail.com
+                {EMAIL}
               </p>
             </div>
           </a>
 
           {/* WHATSAPP */}
           <a
-            href="https://wa.me/6281235905493?text=Halo%20Rafdi,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20karier/lowongan%20pekerjaan."
+            href={waLink}
             target="_blank"
             rel="noreferrer"
             className="group flex items-center gap-4 px-8 py-4 bg-[#0a0518]/80 backdrop-blur-sm border border-white/10 rounded-full hover:border-emerald-500 hover:bg-emerald-500/10 transition duration-500 w-full sm:w-auto justify-center shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]"

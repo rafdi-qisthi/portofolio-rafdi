@@ -15,7 +15,7 @@ const Projects = () => {
             </h2>
           </div>
           <p className="text-slate-300 max-w-sm text-right md:text-left font-light">
-            Gabungan antara riset akademis berbasis AI, pengalaman industri, dan eksplorasi teknologi web modern.
+            Rangkaian karya yang mempertemukan riset terapan berbasis AI, pengembangan sistem informasi, dan perancangan antarmuka web.
           </p>
         </div>
 
